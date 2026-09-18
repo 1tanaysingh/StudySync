@@ -1,0 +1,1 @@
+import mongoose from 'mongoose'; export default mongoose.model('StudySession',new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},subject:{type:mongoose.Schema.Types.ObjectId,ref:'Subject'},duration:{type:Number,required:true,min:1},date:{type:Date,default:Date.now},notes:{type:String,default:''}},{timestamps:true}));

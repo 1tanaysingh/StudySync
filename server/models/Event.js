@@ -1,0 +1,1 @@
+import mongoose from 'mongoose'; export default mongoose.model('Event',new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},title:{type:String,required:true},date:{type:Date,required:true},type:{type:String,enum:['Event','Deadline','Study'],default:'Event'},description:{type:String,default:''}},{timestamps:true}));

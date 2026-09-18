@@ -1,0 +1,6 @@
+import {X,Plus,LoaderCircle} from 'lucide-react';import {useState} from 'react';
+export function Toast({message,onClose}){return message?<div className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl">{message}<button onClick={onClose}><X size={16}/></button></div>:null}
+export function Modal({open,onClose,title,children}){return open?<div className="fixed inset-0 z-40 grid place-items-center bg-slate-950/40 p-4"><div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900"><div className="mb-5 flex justify-between"><h2 className="text-lg font-bold">{title}</h2><button onClick={onClose}><X/></button></div>{children}</div></div>:null}
+export function Empty({title='Nothing here yet',text='Create your first item to get started.'}){return <div className="card py-12 text-center"><p className="font-semibold">{title}</p><p className="muted mt-1">{text}</p></div>}
+export function Loading(){return <div className="grid min-h-[30vh] place-items-center"><LoaderCircle className="animate-spin text-brand-600"/></div>}
+export function AddButton({onClick,label='Add new'}){return <button onClick={onClick} className="btn-primary"><Plus size={18}/>{label}</button>}
